@@ -26,24 +26,31 @@ async function searchRecipes(keyword) {
 }
 
 function displayRecipes(meals) {
-  resultsGrid.innerHTML = "";
-
-  if (!meals) {
-    resultsGrid.innerHTML = "<p>No recipes found.</p>";
-    return;
-  }
-
-  meals.forEach(meal => {
-    const mealCard = document.createElement("div");
-    mealCard.classList.add("meal-card");
-
-    mealCard.innerHTML = `
-      <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
-      <h3>${meal.strMeal}</h3>
-    `;
-
-    resultsGrid.appendChild(mealCard);
-  });
+    const resultsGrid = document.getElementById('results-grid');
+    
+    if (!meals) {
+        resultsGrid.innerHTML = '<p class="status-message">No recipes found.</p>';
+        return;
+    }
+    
+    resultsGrid.innerHTML = '';
+    
+    meals.forEach(meal => {
+        // สร้าง meal card พร้อม data-meal-id
+        const mealCard = document.createElement('div');
+        mealCard.className = 'meal-card';
+        mealCard.setAttribute('data-meal-id', meal.idMeal); // สำคัญ!
+        mealCard.style.cursor = 'pointer'; // แสดงว่าคลิกได้
+        
+        mealCard.innerHTML = `
+            <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
+            <h3>${meal.strMeal}</h3>
+        `;
+        
+        resultsGrid.appendChild(mealCard);
+    });
+    
+    console.log('แสดงผลลัพธ์:', meals.length, 'รายการ');
 }
 
 // Global variables สำหรับ DOM elements
@@ -77,3 +84,67 @@ function showSearchPage() {
 
 // เรียกใช้ initialize เมื่อ DOM โหลดเสร็จ
 document.addEventListener('DOMContentLoaded', initializeDOMElements);
+
+// Event delegation สำหรับจับการคลิกที่ meal cards
+function setupMealCardClickHandlers() {
+    const resultsGrid = document.getElementById('results-grid');
+    
+    resultsGrid.addEventListener('click', function(event) {
+        console.log('คลิกที่:', event.target);
+        
+        // หา meal card ที่ใกล้ที่สุด
+        const mealCard = event.target.closest('.meal-card');
+        
+        if (mealCard) {
+            const mealId = mealCard.getAttribute('data-meal-id');
+            console.log('คลิกที่ meal ID:', mealId);
+            
+            if (mealId) {
+                // เรียกฟังก์ชันเพื่อโหลดรายละเอียด
+                loadMealDetails(mealId);
+            }
+        }
+    });
+    
+    console.log('ติดตั้ง event listener สำหรับ meal cards แล้ว');
+}
+
+function setupBackButtonHandler() {
+    const backButton = document.getElementById('back-to-search-btn');
+    
+    if (backButton) {
+        backButton.addEventListener('click', function() {
+            console.log('กดปุ่มกลับ');
+            showSearchPage();
+        });
+        
+        console.log('ติดตั้ง event listener สำหรับปุ่มกลับแล้ว');
+    }
+}
+
+// อัปเดตฟังก์ชัน initializeDOMElements
+function initializeDOMElements() {
+    mealDetailsSection = document.getElementById('meal-details-section');
+    resultsContainer = document.getElementById('results-container');
+    
+    // ติดตั้ง event handlers
+    setupMealCardClickHandlers();
+    setupBackButtonHandler();
+    
+    console.log('Initialize DOM elements และ event handlers เสร็จแล้ว');
+}
+
+// Placeholder function สำหรับโหลดรายละเอียด (จะทำจริงในข้อต่อไป)
+function loadMealDetails(mealId) {
+    console.log('กำลังโหลดรายละเอียดสำหรับ meal ID:', mealId);
+    
+    // แสดงหน้ารายละเอียดก่อน (เพื่อทดสอบการทำงาน)
+    showMealDetailsPage();
+    
+    // แสดง loading state
+    document.getElementById('details-loading').classList.remove('hidden');
+    document.getElementById('meal-details-content').classList.add('hidden');
+    document.getElementById('details-error').classList.add('hidden');
+    
+    // TODO: จะเพิ่มการเรียก API จริงในข้อ 1.4
+}
