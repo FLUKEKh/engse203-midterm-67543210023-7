@@ -15,6 +15,7 @@
             <form id="search-form">
                 <input type="text" id="search-input" placeholder="e.g., Chicken, Pasta, Thai...">
                 <button type="submit">Search</button>
+
             </form>
         </header>
         <main id="results-container">
@@ -25,9 +26,32 @@
                         alt="Beef and Mustard Pie">
                     <h3>Beef and Mustard Pie</h3>
                 </div>
-
             </div>
         </main>
+<!-- Meal Details Section -->
+            <section id="meal-details-section" class="meal-details hidden">
+                <div class="container">
+                    <!-- Back Button -->
+                    <button id="back-to-search-btn" class="back-button">
+                        ← กลับไปค้นหาอาหาร
+                    </button>
+
+                    <!-- Loading State -->
+                    <div id="details-loading" class="loading-message hidden">
+                        กำลังโหลดรายละเอียดอาหาร...
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="details-error" class="error-message hidden">
+                        เกิดข้อผิดพลาด ไม่สามารถโหลดข้อมูลได้
+                    </div>
+
+                    <!-- Meal Details Content -->
+                    <div id="meal-details-content" class="meal-details-content hidden">
+                        <!-- เนื้อหารายละเอียดจะถูกสร้างด้วย JavaScript -->
+                    </div>
+                </div>
+            </section>
     </div>
     <script src="js/script.js"></script>
 </body>
