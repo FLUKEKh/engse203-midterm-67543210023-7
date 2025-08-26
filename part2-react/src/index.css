@@ -90,3 +90,36 @@ a .meal-card {
   cursor: pointer;
 }
 
+/* Meal Detail Page Styles */
+.meal-details-content {
+  background: white;
+  border-radius: 10px;
+  padding: 2rem;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  margin-top: 1rem;
+}
+
+.meal-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+
+.meal-header h1 {
+  color: #2c3e50;
+  margin-bottom: 1rem;
+}
+
+.meal-header p {
+  margin: 0.5rem 0;
+  color: #666;
+}
+
+/* Responsive สำหรับ mobile */
+@media (max-width: 768px) {
+  .meal-header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
